@@ -32,7 +32,7 @@ RUN /opt/python/cp311-cp311/bin/pip install 'maturin>=1.5,<2.0' && \
 # for why we need glibc ≥ 2.38 (the wheel's `_core.so` references C23
 # symbols that bookworm's 2.36 doesn't export). The init e2e harness
 # only needs python (no node) — `headroom init -g <target>` is Python.
-FROM python:3.11-slim
+FROM python:3.15.3-slim
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PATH="/opt/headroom-venv/bin:${PATH}" \
